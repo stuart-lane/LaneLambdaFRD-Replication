@@ -1,183 +1,180 @@
 # Overview
 
-This package contains all code necessary to replicate the Monte Carlo 
-simulations and empirical application presented in "The moment is here: 
-a generalised class of estimators for fuzzy regression discontinuity designs".
-To produce all outputs in the paper, simply run `master.R` (recommended from
-RStudio, otherwise explicitly set your working directory by uncommenting
-`setwd()` on line 16 of `master.R`). 
+This package contains all code necessary to replicate the Monte Carlo
+simulations and empirical application presented in "The moment is here: a
+generalized class of estimators for fuzzy regression discontinuity designs"
+(Lane, 2025, https://arxiv.org/abs/2511.03424).
+
+The replication is provided in **R** (complete) and **Python** (everything
+except the bias-aware Anderson-Rubin results, see below):
+
+- **R:** run `R/master.R` (from RStudio, or `Rscript master.R` in the `R/` folder).
+- **Python:** run `python master.py` in the `python/` folder, after
+  `pip install -r requirements.txt`.
+
+The `R/` and `python/` folders are self-contained, each can be downloaded and
+run on its own, and each has its own short README.
+
+The estimators are implemented in the `LambdaFRD` package, available for R and
+Python from https://github.com/stuart-lane/LambdaFRD. The R and Python versions
+of the package give the same results to numerical precision, R reproduces the
+paper exactly.
 
 # License
 
-This replication package is made available under the MIT License. 
-See `LICENSE.txt` file for details.
+This replication package is made available under the GNU General Public
+License, version 2 or (at your option) any later version, GPL (>= 2), the same
+license as the `LambdaFRD` package. See `LICENSE.txt` for details.
+
+The license covers the code in this package. The application data (`ART.dta`)
+are third-party data from Bor et al. (2017) and remain subject to their
+original terms of use.
 
 # Files
 
-## Main files:
+**Root directory:**
 
-The replication package contains the following directories and files:
-
-**Root Directory:**
-
-- `README.pdf` - This file
-- `config.R` - Main configuration file
-- `master.R` - Master script to run everything
-- `LambdaFRD.R` - Computes lambda-class estimators
+- `README.md` - This file
 - `LICENSE.txt` - License file
 
-**simulations/** - Monte Carlo simulation code
+**R/** - R replication
 
-- `simulations_main.R` - Main simulation loop
-- `simulation_utils.R` - Utility functions for simulations
-- `estimator_summary.R` - Estimator performance summaries
-- **latex/** - LaTeX conversion scripts
-  - `convert_simulation_csv_to_latex.py` - Main simulation csv-to-latex file
-  - `simulation_latex_utils.py` - Simulation csv-to-latex utility functions
+- `master.R` - Runs the full R replication (application, simulations, LaTeX tables)
+- `README.md`, `LICENSE.txt` - Short README and license for this folder
 
-**application/** - Angrist-Lavy (1999) class-size effects replication
+**R/application/** - Empirical application (R)
 
-- `application_main.R` - Main application script
-- `application_utils.R` - Utility functions for applications
-- **data/** - Data folder
-  - `anglavy99_data.csv` - Application data
-- **latex/** - LaTeX conversion scripts
-  - `convert_application_csv_to_latex.py` - Main application csv-to-latex file
-  - `application_latex_utils.py` - Application csv-to-latex utility unctions
-  
-## Generated files:
+- `run_application.R` - Main table and bandwidth-sensitivity figure
+- `ART_AR.R` - Bias-aware Anderson-Rubin set inversion (uses `RDHonest`)
+- `ART.dta` - Application data
 
-After running `master.R`, the following directories and intermediate files will be generated:
+**R/simulations/** - Monte Carlo simulations (R)
 
-- **simulations/output/** - Simulation results (intermediate .csv files before LaTeX tables)
-  - `error_tracking_summary` - Tracks simulation repetitions that fail
-  - `estimator_summary.csv` - Raw data for Table 5.2
-  - `simulation_results_dgp1_rvbeta_errornormal.csv` - Raw data for Tables OA2 and OA4
-  - `simulation_results_dgp1_rvbeta_errort.csv` - Raw data for Tables OA6 and OA8
-  - `simulation_results_dgp1_rvnormal_errornormal.csv` - Raw data for Tables 5.1, 5.3, OA1, and OA3
-  - `simulation_results_dgp1_rvnormal_errort.csv` - Raw data for Tables OA5 and OA7
-  - `simulation_results_dgp2_rvbeta_errornormal.csv` - Raw data for Tables OA10 and OA12
-  - `simulation_results_dgp2_rvbeta_errort.csv` - Raw data for Tables OA14 and OA16
-  - `simulation_results_dgp2_rvnormal_errornormal.csv` - Raw data for Tables OA9 and OA11
-  - `simulation_results_dgp2_rvnormal_errort.csv` - Raw data for Tables OA13 and OA15
-  
-- `application/anglavy99_output.csv` - Raw data for Table 6.1
+- `run_simulations.R` - Main simulation loop
+- `config.R` - Simulation settings
+- `sim_utils.R` - Data generating process, one replication, parallel runner and result summaries
+- `AR_utils.R` - Bias-aware Anderson-Rubin helpers for the simulations
+- `make_sim_tables.py` - Converts the simulation CSVs into LaTeX tables
 
-The intermediate files will be converted into LaTeX tables in the generated folder `output/`:
+**python/** - Python replication
 
-- **output/** - Final outputs for paper
-  - **tex_tables/** - All tables (LaTeX format)
-    - `concise_table_inference.tex` - .tex code for Table 5.3
-    - `concise_table_main.tex` - .tex code for Table 5.1
-    - `summary_table.tex` - .tex code for Table 5.2
-    - `table_anglavy.tex` - .tex code for Table 6.1
-    - `table_estimation_dgp1_rvbeta_errornormal.tex` - .tex code for Table OA2
-    - `table_estimation_dgp1_rvbeta_errort.tex` - .tex code for Table OA6
-    - `table_estimation_dgp1_rvnormal_errornormal.tex` - .tex code for Table OA1
-    - `table_estimation_dgp1_rvnormal_errort.tex` - .tex code for Table OA5
-    - `table_estimation_dgp2_rvbeta_errornormal.tex` - .tex code for Table OA10
-    - `table_estimation_dgp2_rvbeta_errort.tex` - .tex code for Table OA14
-    - `table_estimation_dgp2_rvnormal_errornormal.tex` - .tex code for Table OA9
-    - `table_estimation_dgp2_rvnormal_errort.tex` - .tex code for Table OA13
-    - `table_inference_dgp1_rvbeta_errornormal.tex` - .tex code for Table OA4
-    - `table_inference_dgp1_rvbeta_errort.tex` - .tex code for Table OA8
-    - `table_inference_dgp1_rvnormal_errornormal.tex` - .tex code for Table OA3
-    - `table_inference_dgp1_rvnormal_errort.tex` - .tex code for Table OA7
-    - `table_inference_dgp2_rvbeta_errornormal.tex` - .tex code for Table OA12
-    - `table_inference_dgp2_rvbeta_errort.tex` - .tex code for Table OA16
-    - `table_inference_dgp2_rvnormal_errornormal.tex` - .tex code for Table OA11
-    - `table_inference_dgp2_rvnormal_errort.tex` - .tex code for Table OA15
+- `master.py` - Runs the Python replication (application, simulations, LaTeX tables)
+- `requirements.txt` - Python package requirements
+- `README.md`, `LICENSE.txt` - Short README and license for this folder
 
-  
-# Data 
+**python/application/** - Empirical application (Python)
 
-All simulation data are generated by the code provided in this replication package.
-To ensure reproducibility, seeds are set in the following way within the parallel loop:
+- `ART_replication.py` - Main table and bandwidth-sensitivity figure
+- `ART.dta` - Application data (same file as in `R/application/`)
 
-```r
-param_id <- dgp * 10000 + running_variable * 1000 + setup * 100 +
-  round(p1 * 10) + (n %/% 100)
-iter_seed <- 1234 + param_id * NSIM + i
-set.seed(iter_seed)
-iter_seeds[i] <- iter_seed
-```
+**python/simulations/** - Monte Carlo simulations (Python)
 
-This architecture ensures that:
+- `run_simulations.py`, `config.py`, `sim_utils.py` - Translation of the R simulation files above
+- `make_sim_tables.py` - Same as `R/simulations/make_sim_tables.py`
 
-- Results from any parameter configuration can be exactly replicated without 
-  running the entire grid
-- Each simulation draw has a unique, deterministic seed
-- Parallel processing does not affect reproducibility
+## Generated files
 
-### Important Notes
+Each script writes to an `output/` folder next to it.
 
-- **Exact replication requires:** `NSIM = 10000` (as used in the paper)
-- **Changing NSIM:** Modifying `NSIM` in `config.R` will change the seed sequence and produce 
-  different (but statistically equivalent) results.
+**R/application/output/**
 
-### Secondary Data (Empirical Application):
+- `main_table_estimates.csv` - Estimates and confidence intervals at the MSE- and CER-optimal bandwidths (main application table)
+- `main_table_diagnostics.csv` - Bandwidths, effective sample sizes, first-stage jumps and F-statistics
+- `main_table_AR.csv` - Bias-aware Anderson-Rubin confidence set
+- `figure_estimates.csv`, `figure_first_stage.csv`, `figure_SRD.csv` - Data behind the bandwidth-sensitivity figure
+- `ART_bandwidth_latex_SRD.pdf` - Bandwidth-sensitivity figure (built from `ART_bandwidth_no_legend.pdf` with `pdflatex`, which adds the legend)
 
-- Angrist and Lavy (1999) class-size effects on test scores data
-- Reference: Angrist, J. D., & Lavy, V. (1999). Using Maimonides' rule to estimate the effect of class size on scholastic achievement. The Quarterly journal of economics, 114(2), 533-575.
-- Available at: https://economics.mit.edu/people/faculty/josh-angrist/angrist-data-archive
-- Data come cleaned, no restrictions on access
+**R/simulations/output/**
+
+- `results_master_summary.csv` - One row per design x bandwidth rule x estimator: coverage, mean and median CI length, bias, median bias, SD, median absolute error, RMSE, IQR
+- `results_master_diagnostics.csv` - One row per design x bandwidth rule: median bandwidth, effective sample size, first-stage F, selected lambda values and other diagnostics
+- `results_master_ar.csv` - Bias-aware Anderson-Rubin results (only when `RUN_AR <- TRUE` in `run_simulations.R`)
+- `simulation_tables.tex` - LaTeX code for the simulation tables, one per endogeneity level (weak, medium, strong) and DGP (Lee, Ludwig-Miller)
+
+**python/application/output/** - the same CSVs as `R/application/output/` (except `main_table_AR.csv`), and the figure as `ART_bandwidth.pdf` / `ART_bandwidth.png`
+
+**python/simulations/output/** - the same files as `R/simulations/output/` (except `results_master_ar.csv`)
+
+# Estimators
+
+Each simulation panel and the application table report, at the MSE- and
+CER-optimal bandwidths of `rdrobust` (with h = b):
+
+| Row | Estimator | Interval |
+|---|---|---|
+| `rd_conv` | Conventional FRD estimator (`rdrobust`) | Conventional |
+| `trK1` | lambda-class, lambda* = 1 - tr(P_z K)/tr(QK) (`LambdaFRD`) | Conventional |
+| `rd_bc` | CCT bias-corrected FRD estimator (`rdrobust`) | Robust bias-corrected |
+| `trK1_bc` | Bias-corrected lambda-class, lambda* (`LambdaFRD`) | Wald, bias-corrected |
+| `trKbc1_bc` | Bias-corrected lambda-class, lambda*_BC (`LambdaFRD`) | Wald, bias-corrected |
+| AR | Bias-aware Anderson-Rubin set (`RDHonest`, R only) | Test inversion |
+
+# Data
+
+## Simulated data
+
+All simulation data are generated by the code in this package. Replication `i`
+of every design uses seed `1000 + i`, so any design can be rerun on its own and
+parallel processing does not affect the results. 
+
+Exact replication of the paper's simulation tables requires the R code with `N_SIM = 10000`.
+The Python code uses the same seeds, but Python's random number generator differs from
+R's, so its results differ from the R results by Monte Carlo error only. 
+
+## Empirical application
+
+- Data on ART initiation and retention in HIV care, from Bor, J., Fox, M. P.,
+  Rosen, S., Venkataramani, A., Tanser, F., Pillay, D., & Bärnighausen, T.
+  (2017). Treatment eligibility and retention in clinical HIV care: A
+  regression discontinuity study in South Africa. *PLoS Medicine*, 14(11),
+  e1002463.
+- Variables used: `test_18_24` (retention in care at 18-24 months, outcome),
+  `art_6m` (ART initiation within six months, treatment) and `cd4` (first CD4
+  count, running variable, cutoff 350).
+- The data are included as `ART.dta`.
 
 # Computational Requirements
 
-## Software Requirements
+## Software requirements
 
-**R (version 4.3.1 or higher)**
+**R (version 4.3 or higher)**
 
-Required R packages (automatically installed by `master.R` if missing):
+Required R packages (installed automatically by `R/master.R` if missing):
 
-- `dplyr` - Data manipulation
-- `haven` - Reading Stata .dta files
-- `rdrobust` - RD robust estimation/inference procedures
-- `RDHonest` - Honest confidence intervals for RD designs
-- `parallel` - Parallel computing support
-- `doParallel` - Parallel backend for foreach
-- `foreach` - Parallel loop construct
-- `expm` - Matrix exponential and related functions
+- `LambdaFRD` - lambda-class estimators (`remotes::install_github("stuart-lane/LambdaFRD", subdir = "R")`)
+- `rdrobust` - Bandwidth selection and conventional/robust FRD estimates
+- `RDHonest` - Bias-aware Anderson-Rubin sets (`remotes::install_github("kolesarm/RDHonest")`)
+- `foreign` - Reading the Stata data
+- `RhpcBLASctl` - Optional; stops parallel workers oversubscribing the CPU
+- `rstudioapi` - Optional; lets `R/master.R` find its folder in RStudio
 
-**Python (version 3.8 or higher)**
+`pdflatex` (any TeX distribution) is needed to add the legend to the
+application figure. Python with `pandas` is needed to build the LaTeX
+simulation tables.
 
-Required Python packages (automatically installed by `master.R` if missing):
+**Python (version 3.9 or higher)**
 
-- `pandas` (>= 2.0.0) - Data manipulation and CSV processing
+Required packages (`pip install -r python/requirements.txt`):
 
-## Hardware Requirements
+- `lambdafrd` - lambda-class estimators (Python port of `LambdaFRD`)
+- `rdrobust` - Bandwidth selection and conventional/robust FRD estimates
+- `numpy`, `scipy`, `pandas`, `matplotlib`
 
-- **Memory:** Minimum 16GB RAM recommended for full simulations
-- **Storage:** Approximately 2GB disk space required
-- **Processor:** Multi-core processor recommended (simulations use parallel processing)
-- **Operating System:** Windows 10/11, macOS 10.14+, or Linux
+## Hardware requirements
+
+- **Processor:** multi-core processor recommended, the simulations run
+  replications in parallel on all but one core
+- **Memory:** 8GB RAM is sufficient
+- **Operating system:** Windows, macOS or Linux
 
 ## Runtime
 
-The full replication package took approximately 10 hours to run locally on a 24-core machine
-with 32GB RAM, with 23 cores used in parallel for Monte Carlo simulations (implemented via fork / mclapply), which dominated runtime.
+The simulations dominate the runtime. On a 24-core machine (23 cores used),
+the simulations take approximately one hour in either R or Python, with the AR block switched off. 
+The bias-aware AR block (`RUN_AR <- TRUE` in `R/simulations/run_simulations.R`)
+adds substantially to the R runtime. The empirical application takes under a
+minute in both R (including the AR set) and Python.
 
-**Note:** Runtime can be significantly reduced by:
-
-  - Modifying `NSIM` and `NSIM_FIGURES` in `config.R` (at the cost of Monte Carlo accuracy)
-  - Modifying `GRID_POINTS` for bias-aware AR confidence intervals in the application
-  - Using more CPU cores (modify `NUM_CORES` in `config.R`)
-  - Reducing the size of the (`DGPS`, `RUNNING_VARIABLES`, `SETUPS`, `P1_VALUES`, `NS`, `ERROR_DISTRIBUTIONS`) grid
-
-## Dependencies Installation
-
-All required R and Python packages are automatically installed when running `master.R`. 
-Manual installation is not necessary but can be done as follows:
-
-**R packages:**
-```r
-install.packages(
-  c("dplyr", "haven", "rdrobust", "RDHonest", "parallel", "doParallel", 
-    "foreach", "triangle","expm")
-)
-```
-
-**Python packages:**
-```bash
-pip install "pandas>=2.0.0"
-```
+Runtime can be reduced by lowering `N_SIM` or the size of the design grid
+(`DGPS`, `TAUDS`, `NS`, `RHOS`) in `config.R` / `config.py`, at the
+cost of Monte Carlo accuracy or coverage of the paper's tables.

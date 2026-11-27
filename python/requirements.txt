@@ -1,0 +1,6 @@
+numpy>=1.22
+scipy>=1.8
+pandas>=2.0
+matplotlib>=3.5
+rdrobust
+lambdafrd @ git+https://github.com/stuart-lane/LambdaFRD.git#subdirectory=python

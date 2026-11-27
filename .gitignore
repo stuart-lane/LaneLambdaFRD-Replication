@@ -1,0 +1,18 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# LaTeX build files from the application figure
+*.aux
+latex_build.log
+ART_bandwidth_latex_SRD.log
+
+# Generated results (code only for now)
+output/
