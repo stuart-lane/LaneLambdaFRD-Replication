@@ -105,8 +105,8 @@ CER-optimal bandwidths of `rdrobust` (with h = b):
 | `rd_conv` | Conventional FRD estimator (`rdrobust`) | Conventional |
 | `trK1` | lambda-class, lambda* = 1 - tr(P_z K)/tr(QK) (`LambdaFRD`) | Conventional |
 | `rd_bc` | CCT bias-corrected FRD estimator (`rdrobust`) | Robust bias-corrected |
-| `trK1_bc` | Bias-corrected lambda-class, lambda* (`LambdaFRD`) | Wald, bias-corrected |
-| `trKbc1_bc` | Bias-corrected lambda-class, lambda*_BC (`LambdaFRD`) | Wald, bias-corrected |
+| `trK1_bc` | Bias-corrected lambda-class, lambda* (`LambdaFRD`) | Robust bias-corrected |
+| `trKbc1_bc` | Bias-corrected lambda-class, lambda*_BC (`LambdaFRD`) | Robust bias-corrected |
 | AR | Bias-aware Anderson-Rubin set (`RDHonest`, R only) | Test inversion |
 
 # Data
